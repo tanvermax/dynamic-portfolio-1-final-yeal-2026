@@ -4,11 +4,13 @@ import "./index.css";
 import App from "./App.jsx";
 import { RouterProvider } from "react-router-dom";
 import { routs } from "./Routs/routs.jsx";
+import { AuthProvider } from "./interceptor/context/AuthContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={routs}>
-      
-    </RouterProvider>
+    <AuthProvider>
+      <RouterProvider router={routs}/>
+
+    </AuthProvider>
   </StrictMode>
 );

@@ -1,59 +1,58 @@
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import logo from "./../../assets/logo2.png"
 import {
-  Home as HomeIcon,
   User,
-  Briefcase,
-  Layers,
-  Image,
-  Book,
+  BookOpen,
+  Code,
+  FileText,
   Mail,
+  GraduationCap,
+  Github,
+  Linkedin,
+  LogIn,
+  LayoutDashboard,
 } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import Homee from "../Pages/Homee";
 import Aboutme from "../Pages/Aboutme";
-import Blog from "../Pages/Blog";
-import Service from "../Pages/Service";
+import Skilss from "../Pages/Skilss";
 import Portfolio from "../Pages/Portfolio";
 import Contact from "../Pages/Contact";
-import Homee from "../Pages/Homee";
-import Skilss from "../Pages/Skilss";
+import { useAuth } from "../../interceptor/context/AuthContext";
 
 const Home = () => {
   const homeRef = useRef(null);
-  const aboutmeRef = useRef(null);
-  const serviceRef = useRef(null);
+  const aboutRef = useRef(null);
+  const researchRef = useRef(null);
+  const projectsRef = useRef(null);
   const skillsRef = useRef(null);
-  const portfolioRef = useRef(null);
-  const blogRef = useRef(null);
   const contactRef = useRef(null);
+
+  const { user } = useAuth(); // 👈 logged in কিনা
 
   const sections = {
     home: homeRef,
-    aboutme: aboutmeRef,
-    service: serviceRef,
+    about: aboutRef,
+    research: researchRef,
+    projects: projectsRef,
     skills: skillsRef,
-    portfolio: portfolioRef,
-    blog: blogRef,
     contact: contactRef,
   };
 
   const [visibleSection, setVisibleSection] = useState("home");
 
   const scrollToSection = (section) => {
-    
     sections[section]?.current?.scrollIntoView({ behavior: "smooth" });
-
-    // Ensure state updates after scrolling
-    setTimeout(() => setVisibleSection(section), 500);
+    setVisibleSection(section);
   };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        let mostVisible = entries.find((entry) => entry.isIntersecting);
-        if (mostVisible) setVisibleSection(mostVisible.target.id);
+        const visibleEntry = entries.find((entry) => entry.isIntersecting);
+        if (visibleEntry) setVisibleSection(visibleEntry.target.id);
       },
-      { threshold: 0.5 } // Ensure at least 50% visibility
+      { threshold: 0.3 }
     );
 
     Object.values(sections).forEach((ref) => {
@@ -67,183 +66,118 @@ const Home = () => {
     };
   }, []);
 
+  const menuItems = [
+    { id: "home", label: "Overview", icon: <User size={18} /> },
+    { id: "about", label: "Biography & Edu", icon: <GraduationCap size={18} /> },
+    { id: "research", label: "Research & Pubs", icon: <BookOpen size={18} /> },
+    { id: "projects", label: "Selected Projects", icon: <Code size={18} /> },
+    { id: "skills", label: "Skills & Tools", icon: <FileText size={18} /> },
+    { id: "contact", label: "Contact", icon: <Mail size={18} /> },
+  ];
+
   return (
-    <div className="grid grid-cols-10  ">
-      {/* Sidebar Navigation */}
-      <nav className="fixed col-span-5 m-5 h-full gap-2 bg-black md:p-4 flex flex-col justify-evenly md:items-center md:justify-center text-white shadow-lg">
-        <div className="border-2  p-1 md:p-5 relative md:-top-20 flex items-center">
-          <img className="lg:h-10 h-5" src={logo} alt="Logo" />
-          <p className="font-bold md:text-xl text-[5px]">TANVER MAHIDI</p>
+    <div className="flex min-h-screen">
+      {/* Fixed Academic Sidebar */}
+      <aside className="w-64 fixed h-screen bg-[#161b22] border-r border-[#30363d] p-6 flex flex-col justify-between hidden md:flex z-50">
+        <div>
+          <div className="mb-8">
+            <h1 className="text-xl font-bold text-white tracking-wide">
+              Nokhatro saha
+            </h1>
+            <p className="text-xs text-emerald-400 mt-1 font-mono">
+              CS Researcher & Developer
+            </p>
+          </div>
+
+          <nav className="space-y-1">
+            {menuItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                  visibleSection === item.id
+                    ? "bg-[#21262d] text-emerald-400 border-l-2 border-emerald-400"
+                    : "text-gray-400 hover:text-white hover:bg-[#21262d]/50"
+                }`}
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </nav>
         </div>
-        {[
-          {
-            id: "home",
-            label: "Home",
-            icon: (
-              <>
-                <HomeIcon className="hidden md:block" size={35} />
-                <HomeIcon className="md:hidden p-1" size={15} />
-              </>
-            ),
-          },
-          {
-            id: "aboutme",
-            label: "About",
-            icon: (
-              <>
-                <User size={24} className="hidden md:block" />
-                <User className="md:hidden p-1" size={15} />
-              </>
-            ),
-          },
-          {
-            id: "service",
-            label: "Service",
-            icon: (
-              <>
-                <Briefcase size={24} className="hidden md:block" />
-                <Briefcase className="md:hidden p-1" size={15} />
-              </>
-            ),
-          },
-          {
-            id: "skills",
-            label: "Skills",
-            icon: (
-              <>
-                <Layers size={24} className="hidden md:block" />
-                <Layers className="md:hidden p-1" size={15} />
-              </>
-            ),
-          },
-          {
-            id: "portfolio",
-            label: "Portfolio",
-            icon: (
-              <>
-                <Image size={24} className="hidden md:block" />
-                <Image className="md:hidden p-1" size={15} />
-              </>
-            ),
-          },
-          {
-            id: "blog",
-            label: "Blog",
-            icon: (
-              <>
-                <Book size={24} className="hidden md:block" />
-                <Book className="md:hidden p-1" size={15} />
-              </>
-            ),
-          },
-          {
-            id: "contact",
-            label: "Contact",
-            icon: (
-              <>
-                <Mail size={24} className="hidden md:block" />
-                <Mail className="md:hidden p-1" size={15} />
-              </>
-            ),
-          },
-        ].map((item) => (
-          <button
-            key={item.id}
-            onClick={() => scrollToSection(item.id)}
-            className={`flex  border-b items-center md:p-3 p-2 w-full transition-all duration-300 rounded-[4px] ${
-              visibleSection === item.id
-                ? "s text-[#00BC80] font-bold"
-                : "text-white hover:bg-gray-700"
-            }`}
+
+        {/* Action / CV Download */}
+        <div className="space-y-3 pt-6 border-t border-[#30363d]">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center gap-2 w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-md transition"
           >
-            {item.icon}
-            <span className="md:text-xl text-[8px] md:mt-1 md:ml-3 ">
-              {item.label}
-            </span>
-          </button>
-        ))}
-      </nav>
+            <FileText size={14} /> Download CV (PDF)
+          </a>
 
-      {/* Main Content Area */}
+          {/* 👇 LOGIN / DASHBOARD BUTTON */}
+          <Link
+            to={user ? "/admin" : "/admin/login"}
+            className="flex items-center justify-center gap-2 w-full py-2 bg-[#21262d] hover:bg-[#30363d] text-emerald-400 text-xs font-semibold rounded-md border border-[#30363d] transition"
+          >
+            {user ? (
+              <>
+                <LayoutDashboard size={14} /> Dashboard
+              </>
+            ) : (
+              <>
+                <LogIn size={14} /> Admin Login
+              </>
+            )}
+          </Link>
 
-      <div className=" col-span-10  m-5  ">
-        <motion.section
-          ref={homeRef}
-          id="home"
-          initial={{ opacity: 3, y: 0 }}
-          animate={visibleSection === "home" ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="    md:ml-70 ml-20  px-2   "
-        >
+          <div className="flex justify-center gap-4 text-gray-400 pt-2">
+            <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-white">
+              <Github size={18} />
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-white">
+              <Linkedin size={18} />
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content Viewport */}
+      <main className="flex-1 md:ml-64 p-6 md:p-12 max-w-5xl mx-auto space-y-24">
+        <section ref={homeRef} id="home" className="scroll-mt-12">
           <Homee />
-        </motion.section>
+        </section>
 
-        <motion.section
-          ref={aboutmeRef}
-          id="aboutme"
-          initial={{ opacity: 0, y: 0 }}
-          animate={visibleSection === "aboutme" ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className=" md:ml-70 ml-20  px-2 "
-        >
+        <section ref={aboutRef} id="about" className="scroll-mt-12">
           <Aboutme />
-        </motion.section>
+        </section>
 
-        <motion.section
-          ref={serviceRef}
-          id="service"
-          initial={{ opacity: 0, y: 0 }}
-          animate={visibleSection === "service" ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="md:ml-70 ml-20  px-2 "
-        >
-          <Service />
-        </motion.section>
+        <section ref={researchRef} id="research" className="scroll-mt-12">
+          <div className="border-b border-[#30363d] pb-3 mb-6">
+            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+              <BookOpen className="text-emerald-400" size={24} /> Research Interest & Publications
+            </h2>
+          </div>
+          <p className="text-gray-400 text-sm">
+            Focus areas: Distributed Systems, Machine Learning, Full-Stack Architectures.
+          </p>
+        </section>
 
-        <motion.section
-          ref={skillsRef}
-          id="skills"
-          initial={{ opacity: 0, y: 0 }}
-          animate={visibleSection === "skills" ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="md:ml-70 ml-20  px-2 "
-        >
-          <Skilss />
-        </motion.section>
-
-        <motion.section
-          ref={portfolioRef}
-          id="portfolio"
-          initial={{ opacity: 0, y: 0 }}
-          animate={visibleSection === "portfolio" ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="md:ml-70 ml-20  px-2 "
-        >
+        <section ref={projectsRef} id="projects" className="scroll-mt-12">
           <Portfolio />
-        </motion.section>
+        </section>
 
-        <motion.section
-          ref={blogRef}
-          id="blog"
-          initial={{ opacity: 0, y: 0 }}
-          animate={visibleSection === "blog" ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="md:ml-70 ml-20  px-2 "
-        >
-          <Blog />
-        </motion.section>
+        <section ref={skillsRef} id="skills" className="scroll-mt-12">
+          <Skilss />
+        </section>
 
-        <motion.section
-          ref={contactRef}
-          id="contact"
-          initial={{ opacity: 0, y: 0 }}
-          animate={visibleSection === "contact" ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="md:ml-70 ml-20  px-2 "
-        >
+        <section ref={contactRef} id="contact" className="scroll-mt-12">
           <Contact />
-        </motion.section>
-      </div>
+        </section>
+      </main>
     </div>
   );
 };

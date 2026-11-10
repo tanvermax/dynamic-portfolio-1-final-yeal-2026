@@ -1,99 +1,93 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaGitAlt } from "react-icons/fa";
-import { SiExpress, SiMongodb, SiTailwindcss, SiBootstrap } from "react-icons/si";
 import { GoDownload } from "react-icons/go";
+import useCollection from "../../hooks/useCollection";
+import { iconMap } from "../../utils/iconMap";
 
-const skills = [
-  { name: "HTML", icon: <FaHtml5 className="text-orange-500" /> },
-  { name: "CSS", icon: <FaCss3Alt className="text-blue-500" /> },
-  { name: "JavaScript", icon: <FaJs className="text-yellow-500" /> },
-  { name: "React.js", icon: <FaReact className="text-blue-400" /> },
-  { name: "Node.js", icon: <FaNodeJs className="text-green-500" /> },
-  { name: "Express.js", icon: <SiExpress className="text-gray-400" /> },
-  { name: "MongoDB", icon: <SiMongodb className="text-green-600" /> },
-  { name: "Tailwind CSS", icon: <SiTailwindcss className="text-blue-300" /> },
-  { name: "Bootstrap", icon: <SiBootstrap className="text-purple-500" /> },
-  { name: "Git/GitHub", icon: <FaGitAlt className="text-red-500" /> },
-];
+const Skilss = () => {
+  const { data: skills, loading: skillsLoading } = useCollection("/skills");
+  const { data: education, loading: eduLoading } = useCollection("/education");
+  const { data: skillMeta } = useCollection("/skills-meta"); // optional, CV link
 
-const Skills = () => {
   return (
-    <div className=" ">
-      <h2 className="text-xl md:text-3xl font-bold text-center text-green-400 mb-10">MY Skills</h2>
+    <div className="py-8 px-4 max-w-5xl mx-auto text-gray-300 space-y-12">
+      {/* Skills */}
+      <div>
+        <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-8 border-b border-gray-800 pb-3">
+          TECHNICAL STACK & COMPETENCIES
+        </h2>
 
-      <div className=" ">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 ">
-          {skills.map((skill, index) => (
-            <motion.div
-              key={index}
-              className="bg-gray-900 p-4 rounded-lg text-center shadow-md flex flex-col items-center justify-center"
-              whileHover={{ scale: 1.4 }}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: index * 0.0 }}
-            >
-              <div className="text-3xl md:text-6xl mb-2">{skill.icon}</div>
-              <p className="text-[8px] md:text-xl font-semibold">{skill.name}</p>
-            </motion.div>
-          ))}
-        </div>
+        {skillsLoading ? (
+          <p className="text-center text-emerald-400 font-mono text-sm">Loading skills...</p>
+        ) : !skills?.length ? (
+          <p className="text-center text-gray-500 text-sm">No skills added yet.</p>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {skills.map((skill) => (
+              <div
+                key={skill._id}
+                className="bg-gray-900 border border-gray-800 p-4 rounded-xl flex flex-col items-center justify-center text-center hover:border-emerald-500/50 transition duration-300"
+              >
+                <div className="text-3xl mb-2">
+                  {iconMap[skill.icon] || <span className="text-emerald-400">?</span>}
+                </div>
+                <h4 className="text-sm font-semibold text-white">{skill.name}</h4>
+                <p className="text-[11px] text-gray-500 font-mono mt-1">{skill.category}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Download CV Section */}
-      <div className="max-w-6xl mx-auto mt-10 text-center ">
-        <h3 className="md:text-2xl text-lg font-semibold text-green-400">Download CV</h3>
-        <motion.a
-          download
-          className=" px-6 py-3 rounded-md inline-block mt-4 "
-          whileHover={{ scale: 1.1 }}
-        >
+      {/* CV Callout (optional) */}
+      {skillMeta?.cvLink && (
+        <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 className="text-lg font-bold text-white">Curriculum Vitae (CV)</h3>
+            <p className="text-xs text-gray-400">Download my updated academic CV.</p>
+          </div>
           <a
-            href="https://drive.google.com/file/d/1gOOoFKcR3ZCWkRtBMwL_HQqHlbK4-BT3/view?usp=sharing"
+            href={skillMeta.cvLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block"
+            className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-5 py-2.5 rounded-lg flex items-center gap-2 transition shrink-0"
           >
-            <button className="shadow-[0_10px_30px_rgba(8,112,184,0.4)] hover:shadow-[0_15px_40px_rgba(8,112,184,0.6)] md:w-64 w-40 py-4 md:py-8 px-6 flex items-center justify-center border border-gray-300 bg-emerald-600 hover:bg-emerald-700 rounded-lg relative transition-all duration-300 ease-in-out  overflow-hidden group">
-              {/* Default Text */}
-              <span className="absolute flex items-center gap-2 md:text-lg text-sm font-medium text-white transition-all duration-300 group-hover:-translate-y-5 group-hover:opacity-0">
-                <GoDownload className="md:w-5 md:h-5 w-4 h-4" /> Download CV
-              </span>
-
-              {/* Hover Text (Slides Up) */}
-              <span className="absolute flex items-center gap-2 md:text-lg text-sm font-medium text-white opacity-0 transition-all duration-300 transform translate-y-5 group-hover:translate-y-0 group-hover:opacity-100">
-                <GoDownload className="md:w-5 md:h-5 w-4 h-4" /> Get My Resume
-              </span>
-            </button>
+            <GoDownload size={16} /> Download CV (PDF)
           </a>
-        </motion.a>
-      </div>
-
-      {/* Education Section */}
-      <div className=" mt-10 ">
-        <h3 className="md:text-2xl text-lg font-semibold text-green-400 text-center">Education</h3>
-        <div className="mt-4 space-y-4">
-          {[
-            { title: "BSc in Computer Science & Engineering", school: "Ideal College, Dhanmondi | 4th Year" },
-            { title: "Higher Secondary Certificate (HSC)", school: "Ideal College, Dhanmondi" },
-            { title: "Secondary School Certificate (SSC)", school: "AL Amin Institute, Cumilla" }
-          ].map((edu, index) => (
-            <motion.div
-              key={index}
-              className="bg-gray-900 p-4 rounded-lg shadow-md"
-              whileHover={{ scale: 1.05 }}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
-            >
-              <h4 className="md:text-xl text-xs font-bold">{edu.title}</h4>
-              <p className="text-gray-400 md:text-lg text-xs">{edu.school}</p>
-            </motion.div>
-          ))}
         </div>
+      )}
+
+      {/* Education */}
+      <div>
+        <h3 className="text-2xl font-bold text-white text-center mb-6">
+          EDUCATION & ACADEMIC BACKGROUND
+        </h3>
+
+        {eduLoading ? (
+          <p className="text-center text-emerald-400 font-mono text-sm">Loading education...</p>
+        ) : !education?.length ? (
+          <p className="text-center text-gray-500 text-sm">No education added yet.</p>
+        ) : (
+          <div className="space-y-4">
+            {education.map((edu) => (
+              <div
+                key={edu._id}
+                className="bg-gray-900 border border-gray-800 p-5 rounded-xl border-l-4 border-l-emerald-500"
+              >
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-1">
+                  <h4 className="text-lg font-bold text-white">{edu.degree}</h4>
+                  <span className="text-xs text-emerald-400 font-mono bg-emerald-950/60 px-2.5 py-1 rounded border border-emerald-800/40 mt-1 md:mt-0">
+                    {edu.status}
+                  </span>
+                </div>
+                <p className="text-sm text-gray-300 font-medium">{edu.institution}</p>
+                {edu.detail && <p className="text-xs text-gray-400 mt-2">{edu.detail}</p>}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
 };
 
-export default Skills;
+export default Skilss;

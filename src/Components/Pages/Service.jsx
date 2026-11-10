@@ -1,76 +1,52 @@
 import React from "react";
-import { motion } from "framer-motion";
 
 const Service = () => {
   return (
-    <div className=" h-[110vh] ">
-      {/* Header */}
-      <motion.h1 
-        className="md:text-4xl text-[10px] font-bold text-white text-center mb-8"
-        initial={{ opacity: 0, y: -20 }} 
-        animate={{ opacity: 1, y: 0 }} 
-        transition={{ duration: 0.6 }}
-      >
-        My Biodata
-      </motion.h1>
-
-      {/* Summary Section */}
-      <motion.div 
-        className="bg-gray-800 p-6 shadow-lg rounded-lg border-l-4  border-emerald-500"
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5 }}
-      >
-        <h2 className="md:text-2xl text-[6px] font-semibold text-emerald-500 mb-2">Summary</h2>
-        <p className="text-white italic md:text-2xl text-[6px]">
-          <span className="font-bold ">Tanver Mahidi</span> - Passionate Full Stack Web Developer with **6+ years** of experience. Specialized in **React.js, Tailwind CSS, Node.js, and MongoDB**. Completed **550+ international projects** on Fiverr with excellence.
+    <div className="py-8 px-4 max-w-5xl mx-auto text-gray-300 space-y-8">
+      <div className="border-b border-gray-800 pb-3 text-center">
+        <h1 className="text-2xl md:text-3xl font-bold text-white">
+          ACADEMIC QUALIFICATIONS & EXPERIENCE
+        </h1>
+        <p className="text-xs text-emerald-400 font-mono mt-1">
+          Background Summary for Research & Graduate Admissions
         </p>
-       
-      </motion.div>
+      </div>
 
-      {/* Education Section */}
-      <motion.div 
-        className="mt-6 bg-gray-800 p-6 shadow-lg rounded-lg border-l-4 border-blue-500"
-        initial={{ opacity: 0, x: -50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7 }}
-      >
-        <h2 className="md:text-2xl text-[6px] font-semibold text-blue-500 mb-2">Education</h2>
-        <p className="text-white md:text-2xl text-[6px]">
-          <span className="font-bold">B.Sc. in Computer Science & Engineering</span><br />
-          Ideal College, Dhanmondi | **Final Year**
+      {/* Executive Summary */}
+      <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl border-l-4 border-l-emerald-500">
+        <h2 className="text-xl font-bold text-white mb-2">Academic Summary</h2>
+        <p className="text-sm text-gray-300 leading-relaxed">
+          <strong className="text-white">Tanver Mahidi</strong> — Final-Year CS Undergraduate with extensive full-stack system development experience. Proficient in React.js, Node.js, Express, MongoDB, and RESTful API architecture. Demonstrated ability to deliver large-scale web applications, optimize database queries, and explore Machine Learning applications (XAI).
         </p>
-      </motion.div>
+      </div>
 
       {/* Experience Section */}
-      <motion.div 
-        className="mt-6 bg-gray-800 p-6 shadow-lg rounded-lg border-l-4 border-green-500"
-        initial={{ opacity: 0, x: 50 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7 }}
-      >
-        <h2 className="md:text-2xl text-[6px] font-semibold text-green-500 mb-2">Work Experience</h2>
-        
-        <div className="pl-4">
-          <h3 className="font-bold text-white md:text-2xl text-[6px]">Full Stack Developer | Fiverr</h3>
-          <p className="text-gray-400 italic md:text-2xl text-[6px]">2018 - Present</p>
-          <ul className="mt-2 text-white list-disc pl-5 md:text-2xl text-[6px]">
-            <li>Developed and delivered **550+ websites** worldwide.</li>
-            <li>Specialized in **React.js, Node.js, MongoDB, and Tailwind CSS**.</li>
-            <li>Handled **front-end & back-end** for eCommerce, business, and service platforms.</li>
+      <div className="space-y-4">
+        <h2 className="text-xl font-bold text-white">Technical Experience</h2>
+
+        <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl space-y-3">
+          <div className="flex flex-col md:flex-row justify-between md:items-center">
+            <h3 className="text-lg font-bold text-white">Full-Stack Web Engineer & Freelance Developer</h3>
+            <span className="text-xs text-gray-400 font-mono">2020 – Present</span>
+          </div>
+          <ul className="text-sm text-gray-300 list-disc pl-5 space-y-1.5">
+            <li>Architected and deployed full-stack web applications using the MERN stack with responsive front-end interfaces.</li>
+            <li>Implemented secure user authentication (JWT, OAuth), role-based access control, and database schema designs.</li>
+            <li>Optimized application performance, reducing page load latency and improving search indexing.</li>
           </ul>
         </div>
 
-        <div className="pl-4 mt-4">
-          <h3 className="font-bold text-white md:text-2xl text-[6px]">Machine Learning Researcher</h3>
-          <p className="text-gray-400 italic md:text-2xl text-[6px]">AI & ML Research Group</p>
-          <ul className="mt-2 text-white list-disc pl-5 md:text-2xl text-[6px]">
-            <li>Focusing on **Explainable AI (XAI) and AI for Social Good**.</li>
-            <li>Currently working on AI-powered **eCommerce solutions**.</li>
-            <li>Contributing to open-source AI projects and research papers.</li>
+        <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl space-y-3">
+          <div className="flex flex-col md:flex-row justify-between md:items-center">
+            <h3 className="text-lg font-bold text-white">Undergraduate Research Assistant (Focus Areas)</h3>
+            <span className="text-xs text-gray-400 font-mono">AI & Web Systems</span>
+          </div>
+          <ul className="text-sm text-gray-300 list-disc pl-5 space-y-1.5">
+            <li>Exploring Explainable AI (XAI) models and their applications in user-facing web tools.</li>
+            <li>Investigating distributed system performance and asynchronous task processing.</li>
           </ul>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

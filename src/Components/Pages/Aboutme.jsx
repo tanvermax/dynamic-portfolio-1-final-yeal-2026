@@ -1,64 +1,152 @@
 import React from "react";
-import photo from "./../../assets/photo22.png";
 import { motion } from "framer-motion";
 import { IoIosArrowForward } from "react-icons/io";
+import { useNavigate } from "react-router-dom";
+import useCollection from "../../hooks/useCollection";
 
 const Aboutme = () => {
-  return (
-    <div className=" p-2 ">
-      <h1 className="text-emerald-500 font-bold md:text-xl text-[10px]">ABOUT ME</h1>
-      <p className="mt-10 md:leading-[30px] text-gray-400 border-l-2  pl-2 border-emerald-500 md:text-xl text-[6px]">
-        I am a highly skilled Full-Stack Web Developer with over 6 years of experience, specializing in React.js, JavaScript, and UI/UX design. With a strong passion for creating dynamic and user-centric web applications, I have successfully completed 550+ projects worldwide, delivering high-performance solutions tailored to clients’ needs. My expertise extends to front-end and back-end development, ensuring seamless functionality and outstanding user experiences.
-      </p>
-      <p className="mt-5 md:leading-[30px] md:text-xl text-[6px] text-gray-400 border-l-2  pl-2 border-emerald-500">
-        I thrive in designing and developing intuitive interfaces, optimizing website performance, and implementing innovative solutions that enhance usability. My commitment to clean, maintainable code and modern development practices sets me apart in the industry.
-      </p>
-      <p className="mt-5  md:leading-[30px] md:text-xl text-[6px] text-gray-400 border-l-2  pl-2 border-emerald-500">
-        Beyond programming, I enjoy exploring new technologies, mentoring aspiring developers, and engaging in continuous learning. Outside of tech, I have a deep passion for photography, adventure travel, and playing chess, which help me stay creative and think strategically.
-      </p>
-      <p className="mt-5 md:leading-[30px] md:text-xl text-[6px] text-gray-400 border-l-2  pl-2 border-emerald-500">
-        Driven by curiosity and a problem-solving mindset, I embrace challenges and continuously strive to push the boundaries of digital experiences. Whether working on complex web applications or collaborating with teams, my goal is to craft impactful, scalable, and efficient solutions.
-      </p>
-      <div className="py-10 text-white flex items-center justify-center">
-        <div className="w-full grid md:grid-cols-2 gap-10 items-center">
-          <div className="relative">
-            <img
-              src={photo}
-              alt="Profile"
-              className="md:h-[400px] w-[100px] md:w-fit shadow-[0_20px_50px_rgba(8,_112,_184,_0.7)] bg-transparent"
-            />
-          </div>
-          <motion.div
-            initial={{ x: 100, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 1 }}
+  const { data: about, loading, error } = useCollection("/about");
+  const navigate = useNavigate();
+
+  // ---------- LOADING ----------
+  if (loading) {
+    return (
+      <div className="p-4 md:p-8 max-w-5xl mx-auto text-emerald-400 font-mono text-sm">
+        Loading biography...
+      </div>
+    );
+  }
+
+  // ---------- ERROR ----------
+  if (error) {
+    return (
+      <div className="p-4 md:p-8 max-w-5xl mx-auto text-red-400 text-sm">
+        Error: {error}
+      </div>
+    );
+  }
+
+  // ---------- EMPTY STATE ----------
+  if (!about || (!about.bio1 && !about.name && !about.degree)) {
+    return (
+      <div className="p-4 md:p-8 max-w-5xl mx-auto">
+        <h1 className="text-emerald-400 font-bold text-2xl tracking-wider mb-6 border-b border-gray-700 pb-2">
+          BIOGRAPHY & ACADEMIC STATEMENT
+        </h1>
+        <div className="text-center py-12 bg-gray-900/40 border border-gray-800 rounded-xl">
+          <p className="text-gray-400 text-sm mb-4">
+            No biography data yet.
+          </p>
+          <button
+            onClick={() => navigate("/admin/about")}
+            className="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-md font-medium transition"
           >
-            <h2 className="md:text-2xl text-[10px] font-bold">UI/UX Designer & Web Developer</h2>
-            <div className="lg:grid md:grid-cols-2 gap-4 mt-4 text-gray-300 mb-20">
-              <p className="flex items-center gap-3 text-[6px] md:text-xl">
-                <IoIosArrowForward className="text-emerald-500" />
-                <span className="font-semibold"> Birthday:</span> 29 March 2000
-              </p>
-              <p className="flex items-center gap-3 text-[6px] md:text-xl">
-                <IoIosArrowForward className="text-emerald-500" />
-                <span className="font-semibold"> Age:</span> 25
-              </p>
-              <p className="flex items-center gap-3 text-[6px] md:text-xl">
-                <IoIosArrowForward className="text-emerald-500" />
-                <span className="font-semibold"> Phone:</span> +8801701866120
-              </p>
-              <p className="flex items-center gap-3 text-[6px] md:text-xl">
-                <IoIosArrowForward className="text-emerald-500" />
-                <span className="font-semibold"> City:</span> DHAKA, Bangladesh
-              </p>
-              <p className="flex items-center gap-3 text-[6px] md:text-xl ">
-                <IoIosArrowForward className="text-emerald-500" />
-                <span className="font-semibold"> Degree:</span> Bachelor of Science
-              </p>
-              <p className="flex items-center gap-3 text-[6px] md:text-xl">
-                <IoIosArrowForward className="text-emerald-500" />
-                <span className="font-semibold"> Mail:</span> tanveermahidi@gmail.com
-              </p>
+            Add About Info via Admin Panel
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ---------- MAIN ----------
+  return (
+    <div className="p-4 md:p-8 max-w-5xl mx-auto text-gray-300">
+      <h1 className="text-emerald-400 font-bold text-2xl tracking-wider mb-6 border-b border-gray-700 pb-2">
+        BIOGRAPHY & ACADEMIC STATEMENT
+      </h1>
+
+      {/* Bio Paragraphs */}
+      <div className="space-y-4 text-base md:text-lg leading-relaxed text-gray-300">
+        {about.bio1 && (
+          <p className="border-l-4 pl-4 border-emerald-500 bg-gray-900/40 p-3 rounded-r-md">
+            {about.bio1}
+          </p>
+        )}
+        {about.bio2 && (
+          <p className="border-l-4 pl-4 border-emerald-500 bg-gray-900/40 p-3 rounded-r-md">
+            {about.bio2}
+          </p>
+        )}
+        {about.bio3 && (
+          <p className="border-l-4 pl-4 border-emerald-500 bg-gray-900/40 p-3 rounded-r-md">
+            {about.bio3}
+          </p>
+        )}
+      </div>
+
+      {/* Academic Overview */}
+      <div className="py-10 text-white">
+        <div className="grid md:grid-cols-2 gap-8 items-center bg-gray-900/60 p-6 rounded-xl border border-gray-800">
+          {/* Image */}
+          <div className="flex justify-center">
+            {about.image ? (
+              <img
+                src={about.image}
+                alt={about.email || "Profile"}
+                className="h-72 w-72 object-cover rounded-xl border-2 border-emerald-500/30 shadow-xl bg-gray-800"
+                onError={(e) => (e.target.style.opacity = 0.3)}
+              />
+            ) : (
+              <div className="h-72 w-72 bg-gray-800 rounded-xl border-2 border-gray-700 flex items-center justify-center text-gray-600 text-xs">
+                No Image
+              </div>
+            )}
+          </div>
+
+          {/* Info */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <h2 className="text-xl md:text-2xl font-bold text-white mb-4">
+              Academic Overview
+            </h2>
+
+            <div className="space-y-3 text-sm md:text-base text-gray-300">
+              {about.degree && (
+                <p className="flex items-center gap-3">
+                  <IoIosArrowForward className="text-emerald-400 shrink-0" />
+                  <span className="font-semibold text-gray-200">Degree:</span>{" "}
+                  {about.degree}
+                </p>
+              )}
+              {about.institution && (
+                <p className="flex items-center gap-3">
+                  <IoIosArrowForward className="text-emerald-400 shrink-0" />
+                  <span className="font-semibold text-gray-200">
+                    Institution:
+                  </span>{" "}
+                  {about.institution}
+                </p>
+              )}
+              {about.location && (
+                <p className="flex items-center gap-3">
+                  <IoIosArrowForward className="text-emerald-400 shrink-0" />
+                  <span className="font-semibold text-gray-200">
+                    Location:
+                  </span>{" "}
+                  {about.location}
+                </p>
+              )}
+              {about.email && (
+                <p className="flex items-center gap-3">
+                  <IoIosArrowForward className="text-emerald-400 shrink-0" />
+                  <span className="font-semibold text-gray-200">
+                    Primary Email:
+                  </span>{" "}
+                  {about.email}
+                </p>
+              )}
+              {about.focusAreas && (
+                <p className="flex items-center gap-3">
+                  <IoIosArrowForward className="text-emerald-400 shrink-0" />
+                  <span className="font-semibold text-gray-200">
+                    Focus Areas:
+                  </span>{" "}
+                  {about.focusAreas}
+                </p>
+              )}
             </div>
           </motion.div>
         </div>
