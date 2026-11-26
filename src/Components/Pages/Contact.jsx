@@ -6,17 +6,14 @@ import {
   FaGithub,
   FaPaperPlane,
 } from "react-icons/fa";
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import useCollection from "../../hooks/useCollection";
 import axiosInstance from "../../api/axiosInstance";
 
 const Contact = () => {
-  // Contact info (single doc)
   const { data: contact, loading, error } = useCollection("/contact");
   const navigate = useNavigate();
 
-  // Form state
   const [form, setForm] = useState({
     name: "",
     affiliation: "",
@@ -38,68 +35,22 @@ const Contact = () => {
       await axiosInstance.post("/messages", form);
       setSubmitMsg({
         type: "success",
-        text: "✅ Message sent! I'll get back to you soon.",
+        text: "✅ Message sent successfully! I'll get back to you soon.",
       });
       setForm({ name: "", affiliation: "", email: "", message: "" });
     } catch (err) {
       setSubmitMsg({
         type: "error",
-        text:
-          "❌ " +
-          (err?.response?.data?.message ||
-            "Failed to send message. Please try again."),
+        text: "❌ " + (err?.response?.data?.message || "Failed to send message."),
       });
     } finally {
       setSubmitting(false);
     }
   };
 
-  // ---------- LOADING ----------
-  if (loading) {
-    return (
-      <div className="py-8 px-4 max-w-5xl mx-auto text-emerald-400 font-mono text-sm">
-        Loading contact info...
-      </div>
-    );
-  }
+  if (loading) return <div className="text-center text-emerald-400 py-10">Loading contact info...</div>;
+  if (error) return <div className="text-center text-red-400 py-10">Error: {error}</div>;
 
-  // ---------- ERROR ----------
-  if (error) {
-    return (
-      <div className="py-8 px-4 max-w-5xl mx-auto text-red-400 text-sm">
-        Error: {error}
-      </div>
-    );
-  }
-
-  // ---------- EMPTY STATE ----------
-  if (!contact || (!contact.email && !contact.location)) {
-    return (
-      <div className="py-8 px-4 max-w-5xl mx-auto">
-        <div className="text-center mb-10 border-b border-gray-800 pb-4">
-          <span className="text-emerald-400 text-xs font-mono uppercase tracking-widest">
-            Academic & Professional Outreach
-          </span>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mt-1">
-            Get In Touch
-          </h2>
-        </div>
-        <div className="text-center py-12 bg-gray-900/40 border border-gray-800 rounded-xl">
-          <p className="text-gray-400 text-sm mb-4">
-            No contact information added yet.
-          </p>
-          <button
-            onClick={() => navigate("/admin/contact")}
-            className="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-md font-medium transition"
-          >
-            Add Contact Info via Admin Panel
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  // ---------- MAIN ----------
   return (
     <div className="py-8 px-4 max-w-5xl mx-auto text-gray-300">
       {/* Header */}
@@ -111,101 +62,49 @@ const Contact = () => {
           Get In Touch
         </h2>
         <p className="text-gray-400 text-sm mt-2 max-w-xl mx-auto">
-          {contact.headerSubtitle ||
-            "Open to research collaborations, graduate assistantship opportunities, and technical inquiries."}
+          {contact?.headerSubtitle || "Open to research collaborations and technical inquiries."}
         </p>
       </div>
 
-      {/* Info Cards Grid */}
+      {/* Info Cards */}
       <div className="grid md:grid-cols-3 gap-6 mb-12">
-        {/* Email */}
-        {contact.email && (
-          <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl text-center hover:border-emerald-500/50 transition duration-300">
-            <div className="text-emerald-400 text-3xl flex justify-center mb-3">
-              <FaEnvelope />
-            </div>
+        {contact?.email && (
+          <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl text-center hover:border-emerald-500/50 transition">
+            <FaEnvelope className="text-emerald-400 text-3xl mx-auto mb-3" />
             <h3 className="text-lg font-bold text-white">Email Address</h3>
-            <p className="text-gray-400 text-sm mt-1 break-all">
-              {contact.email}
-            </p>
-            <a
-              href={`mailto:${contact.email}`}
-              className="inline-block text-emerald-400 text-xs font-semibold mt-3 hover:underline"
-            >
-              Send Academic Mail →
-            </a>
+            <p className="text-gray-400 text-sm mt-1">{contact.email}</p>
           </div>
         )}
-
-        {/* Location */}
-        {contact.location && (
-          <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl text-center hover:border-emerald-500/50 transition duration-300">
-            <div className="text-emerald-400 text-3xl flex justify-center mb-3">
-              <FaMapMarkerAlt />
-            </div>
+        {contact?.location && (
+          <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl text-center hover:border-emerald-500/50 transition">
+            <FaMapMarkerAlt className="text-emerald-400 text-3xl mx-auto mb-3" />
             <h3 className="text-lg font-bold text-white">Location</h3>
             <p className="text-gray-400 text-sm mt-1">{contact.location}</p>
-            {contact.timezone && (
-              <span className="inline-block text-gray-500 text-xs mt-3">
-                {contact.timezone}
-              </span>
-            )}
           </div>
         )}
-
-        {/* Academic Profiles */}
-        {(contact.github || contact.linkedin) && (
-          <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl text-center hover:border-emerald-500/50 transition duration-300">
-            <div className="text-emerald-400 text-3xl flex justify-center gap-4 mb-3">
+        {(contact?.github || contact?.linkedin) && (
+          <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl text-center hover:border-emerald-500/50 transition">
+            <div className="flex justify-center gap-4 text-emerald-400 text-3xl mb-3">
               {contact.linkedin && <FaLinkedin />}
               {contact.github && <FaGithub />}
             </div>
             <h3 className="text-lg font-bold text-white">Profiles</h3>
-            <p className="text-gray-400 text-sm mt-1">
-              {contact.github && contact.linkedin
-                ? "GitHub & LinkedIn"
-                : contact.github
-                  ? "GitHub"
-                  : "LinkedIn"}
-            </p>
             <div className="flex justify-center gap-3 text-xs mt-3">
-              {contact.github && (
-                <a
-                  href={contact.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-emerald-400 hover:underline font-semibold"
-                >
-                  GitHub
-                </a>
-              )}
-              {contact.github && contact.linkedin && (
-                <span className="text-gray-600">|</span>
-              )}
-              {contact.linkedin && (
-                <a
-                  href={contact.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-emerald-400 hover:underline font-semibold"
-                >
-                  LinkedIn
-                </a>
-              )}
+              {contact.github && <a href={contact.github} target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline">GitHub</a>}
+              {contact.linkedin && <a href={contact.linkedin} target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline">LinkedIn</a>}
             </div>
           </div>
         )}
       </div>
 
-      {/* Form */}
-      {/* <div className="bg-gray-900 border border-gray-800 p-6 md:p-8 rounded-xl max-w-2xl mx-auto">
+      {/* Message Form (এখন চালু করা হলো) */}
+      <div className="bg-gray-900 border border-gray-800 p-6 md:p-8 rounded-xl max-w-2xl mx-auto">
         <h3 className="text-xl font-bold text-white mb-6 text-center">
           Send a Message
         </h3>
 
         {submitMsg.text && (
-          <div
-            className={`text-xs rounded-md px-3 py-2 mb-4 border ${
+          <div className={`text-xs rounded-md px-3 py-2 mb-4 border ${
               submitMsg.type === "error"
                 ? "bg-red-950/40 border-red-800/50 text-red-300"
                 : "bg-emerald-950/40 border-emerald-800/50 text-emerald-300"
@@ -224,7 +123,7 @@ const Contact = () => {
               value={form.name}
               onChange={handleChange}
               required
-              className="p-3 w-full bg-gray-800 border border-gray-700 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:border-emerald-500"
+              className="p-3 w-full bg-gray-800 border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
             />
             <input
               type="text"
@@ -232,7 +131,7 @@ const Contact = () => {
               placeholder="Affiliation / Organization"
               value={form.affiliation}
               onChange={handleChange}
-              className="p-3 w-full bg-gray-800 border border-gray-700 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:border-emerald-500"
+              className="p-3 w-full bg-gray-800 border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
             />
           </div>
           <input
@@ -242,7 +141,7 @@ const Contact = () => {
             value={form.email}
             onChange={handleChange}
             required
-            className="p-3 w-full bg-gray-800 border border-gray-700 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:border-emerald-500"
+            className="p-3 w-full bg-gray-800 border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
           />
           <textarea
             name="message"
@@ -251,19 +150,19 @@ const Contact = () => {
             onChange={handleChange}
             required
             rows="4"
-            className="p-3 w-full bg-gray-800 border border-gray-700 rounded-lg text-white text-sm placeholder-gray-500 focus:outline-none focus:border-emerald-500"
+            className="p-3 w-full bg-gray-800 border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:border-emerald-500"
           />
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-semibold py-3 rounded-lg transition duration-300 text-sm"
+            className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-semibold py-3 rounded-lg transition text-sm"
           >
             <FaPaperPlane />
             {submitting ? "Sending..." : "Submit Inquiry"}
           </button>
         </form>
-      </div> */}
+      </div>
     </div>
   );
 };

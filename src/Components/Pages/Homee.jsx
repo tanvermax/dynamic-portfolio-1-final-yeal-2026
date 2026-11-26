@@ -5,6 +5,7 @@ import { GoDownload } from "react-icons/go";
 import { CiLinkedin } from "react-icons/ci";
 import { VscGithub } from "react-icons/vsc";
 import useCollection from "../../hooks/useCollection";
+import { Link } from "react-router-dom";
 
 const Homee = () => {
   const { data: hero, loading } = useCollection("/hero");
@@ -45,16 +46,12 @@ const Homee = () => {
 
         <div className="mt-8 space-y-6">
           <div className="flex flex-wrap items-center gap-4">
-            {hero.cvLink && (
-              <a
-                href={hero.cvLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-3 rounded-lg flex items-center gap-2 shadow-lg transition duration-300"
-              >
-                <GoDownload size={20} /> Download Academic CV
-              </a>
-            )}
+            <Link
+  to="/resume"
+  className="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-3 rounded-lg flex items-center gap-2 shadow-lg transition duration-300"
+>
+  <GoDownload size={20} /> Generate Resume / CV
+</Link>
 
             <div className="flex items-center gap-3">
               {hero.github && (

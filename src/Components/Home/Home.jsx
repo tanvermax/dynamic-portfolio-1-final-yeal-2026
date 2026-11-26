@@ -19,6 +19,7 @@ import Skilss from "../Pages/Skilss";
 import Portfolio from "../Pages/Portfolio";
 import Contact from "../Pages/Contact";
 import { useAuth } from "../../interceptor/context/AuthContext";
+import Blog from "../Pages/Blog";
 
 const Home = () => {
   const homeRef = useRef(null);
@@ -26,6 +27,7 @@ const Home = () => {
   const researchRef = useRef(null);
   const projectsRef = useRef(null);
   const skillsRef = useRef(null);
+  const blogsRef = useRef(null);
   const contactRef = useRef(null);
 
   const { user } = useAuth(); // 👈 logged in কিনা
@@ -36,6 +38,7 @@ const Home = () => {
     research: researchRef,
     projects: projectsRef,
     skills: skillsRef,
+    blogs: blogsRef,
     contact: contactRef,
   };
 
@@ -72,6 +75,7 @@ const Home = () => {
     { id: "research", label: "Research & Pubs", icon: <BookOpen size={18} /> },
     { id: "projects", label: "Selected Projects", icon: <Code size={18} /> },
     { id: "skills", label: "Skills & Tools", icon: <FileText size={18} /> },
+    { id: "blogs", label: "Blogs", icon: <FileText size={18} /> },
     { id: "contact", label: "Contact", icon: <Mail size={18} /> },
   ];
 
@@ -109,14 +113,13 @@ const Home = () => {
 
         {/* Action / CV Download */}
         <div className="space-y-3 pt-6 border-t border-[#30363d]">
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-md transition"
-          >
-            <FileText size={14} /> Download CV (PDF)
-          </a>
+         <Link
+  to="/resume"
+  className="flex items-center justify-center gap-2 w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-md transition"
+>
+  <FileText size={14} /> Generate CV (PDF)
+</Link>
+
 
           {/* 👇 LOGIN / DASHBOARD BUTTON */}
           <Link
@@ -150,6 +153,7 @@ const Home = () => {
         <section ref={homeRef} id="home" className="scroll-mt-12">
           <Homee />
         </section>
+        
 
         <section ref={aboutRef} id="about" className="scroll-mt-12">
           <Aboutme />
@@ -168,6 +172,9 @@ const Home = () => {
 
         <section ref={projectsRef} id="projects" className="scroll-mt-12">
           <Portfolio />
+        </section>
+        <section ref={blogsRef} id="blogs" className="scroll-mt-12">
+          <Blog />
         </section>
 
         <section ref={skillsRef} id="skills" className="scroll-mt-12">

@@ -22,6 +22,10 @@ const menu = [
   { to: "/admin/experience", label: "Experience", icon: Briefcase },
   { to: "/admin/projects", label: "Projects", icon: FolderKanban },
   { to: "/admin/contact", label: "Contact Info", icon: Mail },
+    { to: "/admin/messages", label: "Messages", icon: Mail },
+    { to: "/admin/blogs", label: "Blogs", icon: Mail },
+    { to: "/admin/resume", label: "Resume", icon: Mail },
+
 ];
 
 const AdminLayout = () => {

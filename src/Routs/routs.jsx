@@ -13,6 +13,7 @@ import Service from "../Components/Pages/Service";
 import Portfolio from "../Components/Pages/Portfolio";
 import Blog from "../Components/Pages/Blog";
 import Contact from "../Components/Pages/Contact";
+import Resume from "../Components/Pages/Resume"; // 👈 Resume ইম্পোর্ট
 
 // Auth Pages
 import Login from "../Components/Auth/Login";
@@ -28,6 +29,7 @@ import ManageExperience from "../Components/Admin/ManageExperience";
 import ManageProjects from "../Components/Admin/ManageProjects";
 import ManageBlogs from "../Components/Admin/ManageBlogs";
 import ManageContact from "../Components/Admin/ManageContact";
+import ManageMessages from "../Components/Admin/ManageMessages";
 
 export const routs = createBrowserRouter([
   // ============ PUBLIC ROUTES ============
@@ -42,6 +44,7 @@ export const routs = createBrowserRouter([
       { path: "portfolio", element: <Portfolio /> },
       { path: "blog", element: <Blog /> },
       { path: "contact", element: <Contact /> },
+      { path: "resume", element: <Resume /> }, // 👈 পাবলিক রাউটের ভেতর Resume বসানো হলো
     ],
   },
 
@@ -67,6 +70,9 @@ export const routs = createBrowserRouter([
       { path: "projects", element: <ManageProjects /> },
       { path: "blogs", element: <ManageBlogs /> },
       { path: "contact", element: <ManageContact /> },
+      { path: "messages", element: <ManageMessages /> },
+      { path: "resume", element: <Resume /> }, // 👈 পাবলিক রাউটের ভেতর Resume বসানো হলো
+
     ],
   },
 ]);
