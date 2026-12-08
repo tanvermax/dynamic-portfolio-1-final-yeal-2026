@@ -6,6 +6,7 @@
     },
     "jsx": "react-jsx",
     "allowJs": true,
+    // "checkJs": true,        // <--- এই লাইনটি যোগ করুন (এটাই আসল কাজ করবে)
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "target": "ESNext"

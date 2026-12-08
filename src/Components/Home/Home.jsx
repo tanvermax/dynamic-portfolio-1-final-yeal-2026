@@ -11,17 +11,21 @@ import {
   LogIn,
   LayoutDashboard,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom"; // 👈 useParams এবং useNavigate যোগ করা হলো
 
 import Homee from "../Pages/Homee";
 import Aboutme from "../Pages/Aboutme";
 import Skilss from "../Pages/Skilss";
 import Portfolio from "../Pages/Portfolio";
 import Contact from "../Pages/Contact";
-import { useAuth } from "../../interceptor/context/AuthContext";
 import Blog from "../Pages/Blog";
+import { useAuth } from "../../interceptor/context/AuthContext";
 
 const Home = () => {
+  const { username } = useParams(); // 👈 URL থেকে username নিচ্ছে
+  const navigate = useNavigate();
+  const { user } = useAuth(); 
+
   const homeRef = useRef(null);
   const aboutRef = useRef(null);
   const researchRef = useRef(null);
@@ -29,8 +33,6 @@ const Home = () => {
   const skillsRef = useRef(null);
   const blogsRef = useRef(null);
   const contactRef = useRef(null);
-
-  const { user } = useAuth(); // 👈 logged in কিনা
 
   const sections = {
     home: homeRef,
@@ -79,6 +81,20 @@ const Home = () => {
     { id: "contact", label: "Contact", icon: <Mail size={18} /> },
   ];
 
+  // 👇 যদি ইউজার লগইন থাকে কিন্তু URL-এ username না থাকে, তবে তাকে তার নিজের পোর্টফোলিওতে পাঠিয়ে দেবে
+  const goToDashboard = () => {
+    if (user) {
+      // এখানে ধরে নিচ্ছি user অবজেক্টে username আছে
+      if (!username && user.username) {
+        navigate(`/u/${user.username}`);
+      } else {
+        navigate("/admin");
+      }
+    } else {
+      navigate("/login");
+    }
+  };
+
   return (
     <div className="flex min-h-screen">
       {/* Fixed Academic Sidebar */}
@@ -86,7 +102,7 @@ const Home = () => {
         <div>
           <div className="mb-8">
             <h1 className="text-xl font-bold text-white tracking-wide">
-              Nokhatro saha
+              {username ? `${username}'s Portfolio` : "Nokhatro Saha"}
             </h1>
             <p className="text-xs text-emerald-400 mt-1 font-mono">
               CS Researcher & Developer
@@ -113,17 +129,16 @@ const Home = () => {
 
         {/* Action / CV Download */}
         <div className="space-y-3 pt-6 border-t border-[#30363d]">
-         <Link
-  to="/resume"
-  className="flex items-center justify-center gap-2 w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-md transition"
->
-  <FileText size={14} /> Generate CV (PDF)
-</Link>
-
+          <Link
+            to={`/u/${username || "default"}/resume`} // 👈 Resume লিংক dynamic করা হলো
+            className="flex items-center justify-center gap-2 w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-md transition"
+          >
+            <FileText size={14} /> Generate CV (PDF)
+          </Link>
 
           {/* 👇 LOGIN / DASHBOARD BUTTON */}
-          <Link
-            to={user ? "/admin" : "/admin/login"}
+          <button
+            onClick={goToDashboard}
             className="flex items-center justify-center gap-2 w-full py-2 bg-[#21262d] hover:bg-[#30363d] text-emerald-400 text-xs font-semibold rounded-md border border-[#30363d] transition"
           >
             {user ? (
@@ -135,7 +150,7 @@ const Home = () => {
                 <LogIn size={14} /> Admin Login
               </>
             )}
-          </Link>
+          </button>
 
           <div className="flex justify-center gap-4 text-gray-400 pt-2">
             <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-white">
@@ -151,12 +166,11 @@ const Home = () => {
       {/* Main Content Viewport */}
       <main className="flex-1 md:ml-64 p-6 md:p-12 max-w-5xl mx-auto space-y-24">
         <section ref={homeRef} id="home" className="scroll-mt-12">
-          <Homee />
+          <Homee username={username} /> {/* 👈 username পাস করা হলো */}
         </section>
-        
 
         <section ref={aboutRef} id="about" className="scroll-mt-12">
-          <Aboutme />
+          <Aboutme username={username} /> {/* 👈 username পাস করা হলো */}
         </section>
 
         <section ref={researchRef} id="research" className="scroll-mt-12">
@@ -171,18 +185,19 @@ const Home = () => {
         </section>
 
         <section ref={projectsRef} id="projects" className="scroll-mt-12">
-          <Portfolio />
+          <Portfolio username={username} /> {/* 👈 username পাস করা হলো */}
         </section>
+
         <section ref={blogsRef} id="blogs" className="scroll-mt-12">
-          <Blog />
+          <Blog username={username} /> {/* 👈 username পাস করা হলো */}
         </section>
 
         <section ref={skillsRef} id="skills" className="scroll-mt-12">
-          <Skilss />
+          <Skilss username={username} /> {/* 👈 username পাস করা হলো */}
         </section>
 
         <section ref={contactRef} id="contact" className="scroll-mt-12">
-          <Contact />
+          <Contact username={username} /> {/* 👈 username পাস করা হলো */}
         </section>
       </main>
     </div>

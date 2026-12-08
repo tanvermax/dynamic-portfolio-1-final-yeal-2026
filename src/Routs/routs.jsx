@@ -1,19 +1,19 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 
 // Layouts
 import Mainlayout from "../Components/MainLayout/Mainlayout";
 import AdminLayout from "../Components/Admin/AdminLayout";
-import PrivateRoute from "./PrivateRoute";
 
-// Public Pages
-import Home from "../Components/Home/Home";
+// Landing
+
+// Public Portfolio Pages (username-based)
 import Aboutme from "../Components/Pages/Aboutme";
 import Skilss from "../Components/Pages/Skilss";
 import Service from "../Components/Pages/Service";
 import Portfolio from "../Components/Pages/Portfolio";
 import Blog from "../Components/Pages/Blog";
 import Contact from "../Components/Pages/Contact";
-import Resume from "../Components/Pages/Resume"; // 👈 Resume ইম্পোর্ট
+import Resume from "../Components/Pages/Resume";
 
 // Auth Pages
 import Login from "../Components/Auth/Login";
@@ -30,29 +30,38 @@ import ManageProjects from "../Components/Admin/ManageProjects";
 import ManageBlogs from "../Components/Admin/ManageBlogs";
 import ManageContact from "../Components/Admin/ManageContact";
 import ManageMessages from "../Components/Admin/ManageMessages";
+import PrivateRoute from "./PrivateRoute";
+import UserPortfolio from "@/Components/Portfolio/UserPortfolio";
+import Home from "@/Components/Home/Home";
 
 export const routs = createBrowserRouter([
-  // ============ PUBLIC ROUTES ============
+  // ============ LANDING (public marketing page) ============
+  { path: "/", element: <Home /> },
+
+  // ============ AUTH ============
+  { path: "/login", element: <Login /> },
+  { path: "/register", element: <Register /> },
+
+  // পুরোনো লিংক রক্ষার জন্য (ঐচ্ছিক)
+  { path: "/admin/login", element: <Navigate to="/login" replace /> },
+
+  // ============ PUBLIC USER PORTFOLIO (username-based) ============
   {
-    path: "/",
-    element: <Mainlayout />,
+    path: "/u/:username",
+    element: <Mainlayout />,       // পোর্টফোলিওর নিজস্ব নেভিগেশন
     children: [
-      { index: true, element: <Home /> },
+      { index: true, element: <UserPortfolio /> },   // হোম সেকশন
       { path: "about", element: <Aboutme /> },
       { path: "skills", element: <Skilss /> },
       { path: "service", element: <Service /> },
       { path: "portfolio", element: <Portfolio /> },
       { path: "blog", element: <Blog /> },
       { path: "contact", element: <Contact /> },
-      { path: "resume", element: <Resume /> }, // 👈 পাবলিক রাউটের ভেতর Resume বসানো হলো
+      { path: "resume", element: <Resume /> },
     ],
   },
 
-  // ============ AUTH ROUTES ============
-  { path: "/admin/login", element: <Login /> },
-  { path: "/admin/register", element: <Register /> },
-
-  // ============ ADMIN ROUTES (Protected) ============
+  // ============ ADMIN (protected, own data) ============
   {
     path: "/admin",
     element: (
@@ -71,8 +80,10 @@ export const routs = createBrowserRouter([
       { path: "blogs", element: <ManageBlogs /> },
       { path: "contact", element: <ManageContact /> },
       { path: "messages", element: <ManageMessages /> },
-      { path: "resume", element: <Resume /> }, // 👈 পাবলিক রাউটের ভেতর Resume বসানো হলো
-
+      { path: "resume", element: <Resume /> },
     ],
   },
+
+  // ============ FALLBACK ============
+  { path: "*", element: <Navigate to="/" replace /> },
 ]);
