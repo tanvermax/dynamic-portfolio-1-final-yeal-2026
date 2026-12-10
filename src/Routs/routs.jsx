@@ -32,11 +32,13 @@ import ManageContact from "../Components/Admin/ManageContact";
 import ManageMessages from "../Components/Admin/ManageMessages";
 import PrivateRoute from "./PrivateRoute";
 import UserPortfolio from "@/Components/Portfolio/UserPortfolio";
-import Home from "@/Components/Home/Home";
+// import Home from "@/Components/Home/Home";
 
 export const routs = createBrowserRouter([
   // ============ LANDING (public marketing page) ============
-  { path: "/", element: <Home /> },
+  { path: "/", 
+    element: <><h1>Welcome to your Portfolio</h1>
+    <p>please buy our plane for view you site</p></>, },
 
   // ============ AUTH ============
   { path: "/login", element: <Login /> },
